@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Website</title>
+</head>
+<body>
+
+<div id="app"></div>
+
+<script>
+    const params = new URLSearchParams(window.location.search);
+    const arg = params.get("arg");
+
+    const app = document.getElementById("app");
+
+    switch (arg) {
+
+        case "2":
+            document.title = "Secret";
+            document.body.style.background = "#090909";
+            document.body.style.color = "#00ff88";
+
+            app.innerHTML = `
+                <h1>🔐 Secret Website</h1>
+                <p>Willkommen im geheimen Bereich!</p>
+            `;
+            break;
+
+        case "3":
+            document.title = "Admin";
+            app.innerHTML = `
+                <h1>Admin Dashboard</h1>
+                <p>Eine weitere Ansicht.</p>
+            `;
+            break;
+
+        default:
+            document.title = "Welcome";
+            app.innerHTML = `
+                <h1>Willkommen!</h1>
+                <p>Das ist die öffentliche Website.</p>
+            `;
+    }
+</script>
+
+</body>
+</html>
