@@ -2,48 +2,135 @@
 <html lang="de">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Website</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <title>Claim reward</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100dvh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            font-family: "Roboto", system-ui, -apple-system, sans-serif;
+            color: #ffffff;
+            background: #11120d url("bg.jpg") center / cover no-repeat;
+        }
+
+        #app {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        /* Standard Claim Card Styles */
+        #window {
+            background-color: rgba(20, 17, 20, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(188, 175, 204, 0.932);
+            border-radius: 16px;
+            padding: 2.5rem 3rem;
+            text-align: center;
+            box-shadow: 0 0 40px rgba(212, 201, 240, 0.25);
+        }
+
+        #window h1 {
+            margin-bottom: 2.5rem;
+            font-size: 1.75rem;
+        }
+
+        #claimBtn {
+            padding: 0.75rem 2.25rem;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #ffffff;
+            background: linear-gradient(135deg, #7833f0, #6a23ac);
+            border: none;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        #claimBtn:hover {
+            transform: translateY(-2px);
+            /* box-shadow: 0 0 20px rgba(168, 85, 247, 0.6); */
+        }
+
+        #claimBtn:active {
+            transform: scale(0.98);
+        }
+
+        /* Video Styles */
+        #vid {
+            width: 100%;
+            max-width: 100vw;
+            max-height: 100dvh;
+            display: none;
+            outline: none;
+        }
+
+        /* Secret Page Styles */
+        body.secret-mode {
+            background: #090909;
+            color: #00ff88;
+        }
+
+        .secret-container {
+            text-align: center;
+        }
+    </style>
 </head>
 <body>
+    <div id="app"></div>
 
-<div id="app"></div>
+    <script type="module">
+        const params = new URLSearchParams(window.location.search);
+        const arg = params.get("e23");
+        const appEl = document.getElementById("app");
 
-<script>
-    const params = new URLSearchParams(window.location.search);
-    const arg = params.get("arg");
-
-    const app = document.getElementById("app");
-
-    switch (arg) {
-
-        case "2":
+        if (arg === "2eg") {
             document.title = "Secret";
-            document.body.style.background = "#090909";
-            document.body.style.color = "#00ff88";
-
-            app.innerHTML = `
-                <h1>🔐 Secret Website</h1>
-                <p>Willkommen im geheimen Bereich!</p>
+            document.body.classList.add("secret-mode");
+            appEl.innerHTML = `
+                <div class="secret-container">
+                    <h1>Der letzte Hinweis</h1>
+                    <p style="margin-top: 1rem;">x&y</p>
+                </div>
             `;
-            break;
-
-        case "3":
-            document.title = "Admin";
-            app.innerHTML = `
-                <h1>Admin Dashboard</h1>
-                <p>Eine weitere Ansicht.</p>
+        } else {
+            document.title = "Claim reward";
+            appEl.innerHTML = `
+                <video id="vid" src="./1028.mp4" controls></video>
+                <div id="window">
+                    <h1>Mystery reward</h1>
+                    <button id="claimBtn" type="button">Claim</button>
+                </div>
             `;
-            break;
 
-        default:
-            document.title = "Welcome";
-            app.innerHTML = `
-                <h1>Willkommen!</h1>
-                <p>Das ist die öffentliche Website.</p>
-            `;
-    }
-</script>
+            document.getElementById("claimBtn").addEventListener("click", async () => {
+                document.getElementById("window").style.display = "none";
+                document.body.style.background = "#000000";
 
+                const vid = document.getElementById("vid");
+                vid.style.display = "block";
+                await vid.play().catch(() => {});
+
+                // Only calls commitData if it is defined elsewhere in your project
+                if (typeof commitData === "function") {
+                    await commitData(deviceData, startTime, true);
+                }
+            });
+        }
+    </script>
 </body>
 </html>
